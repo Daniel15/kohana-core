@@ -101,7 +101,7 @@ class Kohana_Arr {
 		}
 		else
 		{
-			if (array_key_exists($path, $array))
+			if (self::keyExists($path, $array))
 			{
 				// No need to do extra processing
 				return $array[$path];
@@ -188,6 +188,13 @@ class Kohana_Arr {
 
 		// Unable to find the value requested
 		return $default;
+	}
+
+	public static function keyExists($key, $array)
+	{
+		return $array instanceof ArrayAccess
+			? $array->offsetExists($key)
+			: array_key_exists($key, $array);
 	}
 
 	/**
